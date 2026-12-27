@@ -3,70 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <meta name="theme-color" content="#080b14">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <!-- ?v= bumps a cache-busting query string; increment it whenever style.css or custom.js changes -->
-  <link rel="stylesheet" href="style.css?v=13">
-  <title>Himnish Anupoju</title>
+  <meta name="theme-color" content="#f4efe3">
+  <title>Himnish Anupoju — field notes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
-  <canvas id="particles"></canvas>
-  <div class="aurora aurora-1"></div>
-  <div class="aurora aurora-2"></div>
-  <div class="aurora aurora-3"></div>
-  <div class="safe-area-mask" aria-hidden="true"></div>
+  <button class="lamp" id="lamp" aria-label="Pull the lamp cord" aria-pressed="false"><i></i></button>
 
-  <main class="stage">
-    <div class="terminal">
-      <div class="terminal-bar">
-        <span class="dot dot-red"></span>
-        <span class="dot dot-yellow"></span>
-        <span class="dot dot-green"></span>
-        <span class="terminal-title">himnish@portfolio — zsh</span>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#me">me</a><a href="#work">work</a><a href="#tools">tools</a><a href="#write">write</a>
+  </nav>
+
+  <main class="page" id="page">
+    <canvas id="ink" aria-hidden="true"></canvas>
+
+    <header class="intro" id="me">
+      <div class="fall">
+        <p class="hand date">field notes, <span id="where">moving to New York City, Jan 4</span> · <span id="today"></span></p>
+        <h1>Hi, I'm <span class="mark">Himnish</span>.</h1>
+        <p class="big">I'm a software engineer at Wells Fargo. Most days I'm trying not to <s>break prod</s> <em class="hand">ship carefully,</em> one commit at a time.</p>
+        <p>I didn't start in computer science. I studied business, then management consulting and analytics at Virginia Tech, and ended up writing software. That's probably why I like the part where people have to agree on what an API should do.</p>
+        <p class="links"><a href="#write">write to me</a><a href="./Himnish_Anupoju_Technical_Resume.pdf">résumé</a><a href="https://github.com/himnishanupoju">github</a><a href="https://www.linkedin.com/in/himnishanupoju/">linkedin</a></p>
       </div>
-
-      <div class="terminal-body">
-        <p class="prompt">
-          <span class="prompt-sym">➜</span>
-          <span class="prompt-path">~</span>
-          <span class="cmd" id="cmd"></span><span class="cursor" id="cmdCursor">▌</span>
-        </p>
-
-        <div class="output" id="output">
-          <div class="identity">
-            <div class="avatar-ring">
-              <img class="avatar" src="images/profile.jpeg" alt="Himnish Anupoju" width="64" height="64">
-              <span class="avatar-status" aria-hidden="true"></span>
-            </div>
-            <h1 class="name">Himnish Anupoju</h1>
+      <div class="snap drag fall" id="snap" tabindex="0" role="button" aria-label="Flip the photo">
+        <div class="flip">
+          <figure class="front">
+            <img src="images/profile.jpeg" alt="Himnish in graduation robes" draggable="false">
+            <figcaption class="hand">grad day, May 2024</figcaption>
+          </figure>
+          <div class="back hand">
+            <p>if found, please return to:</p>
+            <p>Himnish Anupoju<br>New York City</p>
+            <p>reward: one good conversation</p>
           </div>
-          <p class="tag">trying not to break prod — one commit at a time</p>
-          <p class="role">software engineer @ <a href="https://www.wellsfargo.com" target="_blank" rel="noopener">Wells Fargo</a></p>
         </div>
+        <span class="hint hand">tap to flip · drag me</span>
       </div>
-    </div>
+    </header>
 
-    <div class="dock" id="dock">
-      <a class="dock-item dock-resume" href="./Himnish_Anupoju_Technical_Resume.pdf" target="_blank" rel="noopener">
-        <span class="dock-tooltip">résumé</span>
-        <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zM6 20V4h7v5h5v11H6zm2-7h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
-      </a>
-      <a class="dock-item dock-email" href="mailto:anuvhimnish@gmail.com">
-        <span class="dock-tooltip">email me</span>
-        <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-      </a>
-      <a class="dock-item dock-linkedin" href="https://www.linkedin.com/in/himnishanupoju/" target="_blank" rel="noopener">
-        <span class="dock-tooltip">linkedin</span>
-        <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M20.45 20.45h-3.56v-5.58c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.68H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
-      </a>
-      <a class="dock-item dock-github" href="https://github.com/himnishanupoju" target="_blank" rel="noopener">
-        <span class="dock-tooltip">github</span>
-        <svg class="dock-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M12 .5C5.65.5.5 5.66.5 12.03c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.55-3.88-1.55-.52-1.34-1.28-1.69-1.28-1.69-1.04-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.78 2.7 1.26 3.36.97.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.29-5.24-5.72 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.19a10.9 10.9 0 0 1 5.79 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.6.23 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.44-2.69 5.42-5.25 5.71.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.2.67.8.56A10.53 10.53 0 0 0 23.5 12.03C23.5 5.66 18.35.5 12 .5z"/></svg>
-      </a>
-    </div>
+    <section id="work">
+      <h2>Things I've done
+        <svg class="scribble" viewBox="0 0 260 14" aria-hidden="true"><path pathLength="1" d="M3 9C60 3 130 12 257 5"/></svg>
+      </h2>
+
+      <article class="fall">
+        <p class="hand when">2024 → now</p>
+        <div>
+          <h3>Software Engineer, Wells Fargo</h3>
+          <p>I sit between engineering, QA and product. I help define API specs and how systems talk to each other, test them, write the docs, and keep sprints moving.</p>
+          <details><summary class="hand">peek at a normal week</summary>
+            <ul><li>turning business asks into API contracts</li><li>testing integration points</li><li>backlog grooming and sprint planning</li><li>writing docs so the next person has an easier time</li></ul>
+          </details>
+        </div>
+        <aside class="hand drag">half the job is getting everyone to mean the same thing</aside>
+      </article>
+
+      <article class="fall">
+        <p class="hand when">summer 2023</p>
+        <div>
+          <h3>Intern, same place</h3>
+          <p>Java, Spring Boot and Angular on an internal financial platform, including an API gateway service. Also helped retire some old mainframe processes.</p>
+        </div>
+        <aside class="hand drag">they asked me back :)</aside>
+      </article>
+
+      <article class="fall">
+        <p class="hand when">Feb 2022</p>
+        <div>
+          <h3>36 hours at VTHacks IX</h3>
+          <p>I led a team of three building Glovera, a crowdfunding platform on the DeSo blockchain. We won the Best Use of DeSo category.</p>
+        </div>
+        <div class="stamp" aria-hidden="true">WINNER</div>
+      </article>
+
+      <article class="fall">
+        <p class="hand when">2021 → now</p>
+        <div>
+          <h3>Co-founded Blockchain at Virginia Tech</h3>
+          <p>It grew past <span class="count" data-to="150">150</span> members, with a leadership team of <span class="count" data-to="20">20</span> and events alongside other schools.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="tools" class="fall">
+      <h2>What's in my toolbox</h2>
+      <p>Peel a sticker off and put it wherever you like.</p>
+      <ul class="stickers">
+        <li class="drag">Java</li><li class="drag">Spring Boot</li><li class="drag">Python</li><li class="drag">JavaScript</li><li class="drag">React</li><li class="drag">Angular</li><li class="drag">Node.js</li><li class="drag">SQL</li><li class="drag">C++</li><li class="drag">R</li><li class="drag">Tailwind</li><li class="drag">Hadoop</li><li class="drag">NumPy</li>
+      </ul>
+    </section>
+
+    <section id="write">
+      <h2>Pass me a note</h2>
+      <form class="note" id="note">
+        <label class="hand" for="msg">Dear Himnish,</label>
+        <textarea id="msg" rows="4" placeholder="start typing…" required></textarea>
+        <button type="submit" class="hand">fold it &amp; send ✈</button>
+        <p class="hand small">this opens your email app with the note filled in</p>
+      </form>
+      <svg class="plane" id="plane" viewBox="0 0 64 48" aria-hidden="true"><path d="M2 22 62 2 44 46 30 30Z M30 30 62 2 24 27 24 40Z"/></svg>
+    </section>
+
+    <footer>
+      <button class="danger hand" id="deploy">do not press: deploy on a Friday</button>
+      <p class="hand sign">— Himnish</p>
+    </footer>
   </main>
 
-  <script src="scripts/custom.js?v=7"></script>
+  <div class="incident" id="incident" role="alert" hidden>
+    <strong>PROD IS DOWN</strong>
+    <button class="hand" id="rollback">roll it back!</button>
+  </div>
+
+  <div class="tools" role="toolbar" aria-label="Drawing tools">
+    <button data-tool="pen" aria-pressed="false">✏️ draw</button>
+    <button data-tool="hi" aria-pressed="false">🖍️ highlight</button>
+    <button id="clear">erase all</button>
+  </div>
+
+  <script src="notebook.js?v=20"></script>
 </body>
 </html>
